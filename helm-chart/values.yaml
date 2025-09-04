@@ -1,0 +1,56 @@
+# Default values for my-app-chart.
+replicaCount: 2
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 75
+
+image:
+  repository: sample-web-app
+  pullPolicy: IfNotPresent # Important for using local images in Minikube
+  tag: "1.0.0"
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 3000
+
+# Application-specific configuration injected via ConfigMap
+appConfig:
+  greetingMessage: "This new message is for demo purposes!"
+
+# Sensitive data injected via Secret
+# NOTE: In a real-world scenario, use --set or --values with a separate file
+# and consider using Helm secrets plugins for encryption.
+appSecret:
+  apiKey: "super-secret-key-12345"
+
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  initialDelaySeconds: 15
+  periodSeconds: 20
+
+readinessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+resources:
+  limits:
+    cpu: 100m # 100 millicores (0.1 of a core)
+    memory: 128Mi # 128 Mebibytes
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "my-app.local" # A dummy hostname for local testing
+  annotations: {}

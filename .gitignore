@@ -1,0 +1,11 @@
+app/node_modules
+app/dist
+app/build
+app/.env
+
+npm-debug.log
+*.log
+
+#HELM
+*.tgz
+
